@@ -24,7 +24,7 @@
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page!
 
 ## About This Page
-This page describes how to create a **Exchange Server 2013 cluster with EXPRESSCLUSTER X**. The official documentation is available on http://www.nec.com/en/global/prod/expresscluster/en/support/Setup.html.
+This page describes how to create a **Exchange Server 2016 cluster with EXPRESSCLUSTER X**. The official documentation will be available on http://www.nec.com/en/global/prod/expresscluster/en/support/Setup.html.
 
 ## Evaluation Environment
 I have created a 2-nodes cluster with single Active Directory as below. I have evaluated Act/Std and Act/Act cluster. I hope you can create a 3-nodes or more-nodes cluster with following steps. If you can create that kind of many-nodes cluster, please let me know.
@@ -37,25 +37,22 @@ I have created a 2-nodes cluster with single Active Directory as below. I have e
  |  +--------------------------+
  +--| Cluster Node #1          |
  |  | - Windows Server 2012 R2 |
- |  | - Exchange Server 2013   |
+ |  | - Exchange Server 2016   |
  |  |   Mailbox                |
- |  |   Client Access          |
- |  | - EXPRESSCLUSTER X 3.2   |
+ |  | - EXPRESSCLUSTER X 3.3   |
  |  +--------------------------+
  |
  |  +--------------------------+
  +--| Cluster Node #2          |
  |  | - Windows Server 2012 R2 |
- |  | - Exchange Server 2013   |
+ |  | - Exchange Server 2016   |
  |  |   Mailbox                |
- |  |   Client Access          |
- |  | - EXPRESSCLUSTER X 3.2   |
+ |  | - EXPRESSCLUSTER X 3.3   |
  |  +--------------------------+
  |
  |  +--------------------------+
  +--| Client Machine           |
-    | - Windows Server 2012 R2 |
-    | - Office 2013            |
+    | - Windows 10 (?)         |
     +--------------------------+
 ```
 
@@ -64,29 +61,31 @@ I have created a 2-nodes cluster with single Active Directory as below. I have e
 
 ### Cluster Nodes
 * Windows Server 2012 R2 Datacenter
-* Exchange Server 2013 Enterprise CU6
-* EXPRESSCLUSTER X 3.2
+* Exchange Server 2016 Preview
+* EXPRESSCLUSTER X 3.3
 
 ### Client Machine
-* Windows Server 2012 R2 Datacenter
-* Office Professional Plus 2013
+* Windows 10 (?)
 
-## Prerequisites for Exchange Server 2013
-Please visit the [TechNet](http://technet.microsoft.com/en-us/library/bb691354(v=exchg.150).aspx).
-
-Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... At last, I prepared 8 GB for him (or her).
+## Prerequisites for Exchange Server 2016
+Please visit the [TechNet](https://technet.microsoft.com/en-us/library/bb691354(v=exchg.160).aspx).
 
 ## Prerequisites for EXPRESSCLUSTER X
 1. Partitions for data mirroring
  1. Cluster partition: This partition is needed to control data mirroring. You need at least **17 MB** for this partition.
  1. Data partition: A mailbox database file and log must be saved on this partition.
 
-For more information, please visit [NEC website](http://www.nec.com/en/global/prod/expresscluster/en/support/manuals.html?) and refer to **Getting Started Guide** and **Installation and Configuration Guide**.
+For more information, please visit [NEC website](http://www.nec.com/en/global/prod/expresscluster/en/support/manuals.html) and refer to **Getting Started Guide** and **Installation and Configuration Guide**.
+
+## Install Active Directory Module for Windows PowerShell
+
 
 ## Install Exchange Server
-1. Install Mailbox and Client Access Server roles on a primary cluster node.
-1. Install Mailbox and Client Access Server roles on a secondary cluster node.  
+1. Install Mailbox role on a primary cluster node.
+1. Install Mailbox role on a secondary cluster node.  
+<!--
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
+-->
 
 ## Check and Change Execution Policy for PowerShell
 1. Log on all cluster nodes.
