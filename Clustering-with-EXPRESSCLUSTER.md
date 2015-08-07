@@ -4,7 +4,7 @@
 * [Disclaimer](#disclaimer)
 * [About This Page](#about-this-page)
 * [Evaluation Environment](#evaluation-environment)
-* [Prerequisites for Exchange Server 2013](#prerequisites-for-exchange-server-2013)
+* [Prerequisites for Exchange Server 2016](#prerequisites-for-exchange-server-2016)
 * [Prerequisites for EXPRESSCLUSTER X](#prerequisites-for-expresscluster-x)
 * [Install Exchange Server](#install-exchange-server)
 * [Check and Change Execution Policy for PowerShell](#check-and-change-execution-policy-for-powershell)
@@ -83,9 +83,7 @@ For more information, please visit [NEC website](http://www.nec.com/en/global/pr
 ## Install Exchange Server
 1. Install Mailbox role on a primary cluster node.
 1. Install Mailbox role on a secondary cluster node.  
-<!--
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
--->
 
 ## Check and Change Execution Policy for PowerShell
 1. Log on all cluster nodes.
@@ -166,7 +164,7 @@ PS > Dismount-Database -Identity DB01
 1. Click **Browse** and select the mailbox database that you created.
 
 ## Setup Scripts to Control a Mailbox Database
-1. Copy following scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/releases) to your PC.
+1. Copy following scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2016/releases) to your PC.
    * CheckExchangeServices01.bat
    * CheckExchangeServices02.bat
    * CheckExchangeServices.ps1
@@ -246,13 +244,15 @@ PS > Dismount-Database -Identity DB01
 ## Send and Receive Email Test
 Please use Outlook or OWA (Outlook Web App) for send/receive test. And please check you can send/receive emails after failover/failback.
 
-### Outlook 2013
+<!--
+### Outlook 201x
 1. Log on your PC with administrators account.
-1. Install Outlook 2013.
+1. Install Outlook 2016.
 1. Log on your PC with some user account has a mailbox.
 1. Startup Outlook 2013 and set up an account. I recommend **Auto Account Setup**.
+-->
 
-### OWA (Outlook Web App) 
+### Outlook on the Web 
 1. Startup a web browser.
 1. Access to **https://(floating IP address or virtual computer name)/owa**.
 
