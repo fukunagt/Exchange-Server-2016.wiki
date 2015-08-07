@@ -79,7 +79,10 @@ Please visit the [TechNet](https://technet.microsoft.com/en-us/library/bb691354(
 For more information, please visit [NEC website](http://www.nec.com/en/global/prod/expresscluster/en/support/manuals.html) and refer to **Getting Started Guide** and **Installation and Configuration Guide**.
 
 ## Install Active Directory Module for Windows PowerShell
-
+1. Install AD DS and AD LDS Tools on the all cluster nodes.
+```PowerShell
+PS > Install-WindowsFeature RAST-AD-Tools
+```
 
 ## Install Exchange Server
 1. Install Mailbox role on a primary cluster node.
