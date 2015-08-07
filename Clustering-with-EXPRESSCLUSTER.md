@@ -242,7 +242,7 @@ PS > Dismount-Database -Identity DB01
 |5    |3rd application resource      |appli-control-DB-DB01   |
 
 ## Send and Receive Email Test
-Please use Outlook or OWA (Outlook Web App) for send/receive test. And please check you can send/receive emails after failover/failback.
+Please use Outlook or Outlook on the Web (called Outlook Web App) for send/receive test. And please check you can send/receive emails after failover/failback.
 
 <!--
 ### Outlook 201x
